@@ -158,7 +158,10 @@
 .place-object-tray{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;max-width:100%;align-items:center}.place-object-tray button{touch-action:manipulation;flex:0 0 clamp(58px,6vw,92px);width:clamp(58px,6vw,92px);height:42px;min-width:0;min-height:42px;overflow:hidden;box-sizing:border-box;padding:3px;display:grid;place-items:center}.place-object-tray button img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;min-width:0;min-height:0}
 .place-object-tray button{box-sizing:border-box;overflow:hidden}
 .place-object-tray button img{flex:none;object-fit:contain!important;object-position:center center!important}
-.place-stage{touch-action:none}
+.place-stage{touch-action:none;pointer-events:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.place-stage .place-movable{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.place-stage .place-movable img{pointer-events:none;-webkit-user-drag:none}
+.place-stage .place-resize-handle{pointer-events:auto;touch-action:none}
 .place-team-controls{justify-content:flex-end}
 .place-team-tools button{display:none!important}
 .place-team-tools button.place-clear{display:inline-block!important}
@@ -934,40 +937,75 @@ function setupPlaceObjectInteraction(id,el){
 }
 function setupPlaceStageMultiTouch(stage,id){
  if(!stage||placeStagePointerStates.has(stage))return;
+
+ // Every team stage owns its own pointer map. Document-level move/up listeners
+ // avoid pointer-capture conflicts on interactive boards while pointerId keeps
+ // each finger/stylus assigned to the correct team and object.
  const activePointers=new Map();
  placeStagePointerStates.set(stage,activePointers);
+
  stage.addEventListener('pointerdown',e=>{
   if(e.target.closest('.place-layer-actions'))return;
+  const team=getPlaceTeam(id);
+  if(!team||team.done)return;
+
   const handle=e.target.closest('.place-resize-handle');
-  const team=getPlaceTeam(id);if(!team||team.done)return;
   const el=handle?handle.closest('.place-movable'):findPlaceObjectAt(stage,e.clientX,e.clientY);
   if(!el||!stage.contains(el))return;
-  e.preventDefault();selectPlaceObject(id,el);
-  const rect=stage.getBoundingClientRect(),box=el.getBoundingClientRect();
-  activePointers.set(e.pointerId,{el,startX:e.clientX,startY:e.clientY,left:parseFloat(el.style.left)||50,top:parseFloat(el.style.top)||55,width:box.width,rect,resize:!!handle});
-  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+
+  // Do not let the browser convert a second finger/stylus contact into
+  // scrolling, panning, or a synthetic mouse interaction.
+  if(e.cancelable)e.preventDefault();
+  selectPlaceObject(id,el);
+
+  const rect=stage.getBoundingClientRect();
+  const box=el.getBoundingClientRect();
+  activePointers.set(e.pointerId,{
+   el,
+   pointerType:e.pointerType,
+   startX:e.clientX,
+   startY:e.clientY,
+   left:parseFloat(el.style.left)||50,
+   top:parseFloat(el.style.top)||55,
+   width:box.width,
+   height:box.height,
+   rect,
+   resize:!!handle
+  });
  },{passive:false});
- stage.addEventListener('pointermove',e=>{
-  const state=activePointers.get(e.pointerId);if(!state)return;
-  e.preventDefault();
-  const {el,rect}=state;if(!el.isConnected){activePointers.delete(e.pointerId);return;}
-  const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
+
+ document.addEventListener('pointermove',e=>{
+  const state=activePointers.get(e.pointerId);
+  if(!state)return;
+  if(e.cancelable)e.preventDefault();
+
+  const {el,rect}=state;
+  if(!el.isConnected||!stage.isConnected){
+   activePointers.delete(e.pointerId);
+   return;
+  }
+
+  const dx=e.clientX-state.startX;
+  const dy=e.clientY-state.startY;
+
   if(state.resize){
-   const size=Math.max(36,Math.min(rect.width*.48,state.width+Math.max(dx,dy)));
-   el.style.width=size+'px';el.style.height=size+'px';
+   const delta=Math.max(dx,dy);
+   const size=Math.max(36,Math.min(rect.width*.48,state.width+delta));
+   el.style.width=size+'px';
+   el.style.height=size+'px';
   }else{
-   el.style.left=Math.max(5,Math.min(95,state.left+dx/rect.width*100))+'%';
-   el.style.top=Math.max(7,Math.min(93,state.top+dy/rect.height*100))+'%';
+   el.style.left=Math.max(4,Math.min(96,state.left+dx/Math.max(1,rect.width)*100))+'%';
+   el.style.top=Math.max(5,Math.min(95,state.top+dy/Math.max(1,rect.height)*100))+'%';
   }
  },{passive:false});
+
  const finish=e=>{
   if(!activePointers.has(e.pointerId))return;
   activePointers.delete(e.pointerId);
-  try{if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId)}catch(err){}
  };
- stage.addEventListener('pointerup',finish);
- stage.addEventListener('pointercancel',finish);
- stage.addEventListener('lostpointercapture',e=>activePointers.delete(e.pointerId));
+ document.addEventListener('pointerup',finish);
+ document.addEventListener('pointercancel',finish);
+ document.addEventListener('lostpointercapture',finish);
 }
 function deletePlaceObject(id){const t=getPlaceTeam(id);if(t&&t.selected)removePlaceObject(id,t.selected)}
 function clearPlaceObjects(id){const t=getPlaceTeam(id);if(!t)return;t.objects.forEach(o=>o.remove());t.objects=[];t.selected=null}
