@@ -11,7 +11,7 @@
 /* PREPOSITION EXAMPLE: deliberately only the selected example and sentence; no object tray or pen tools. */
 #lessonPage{flex-direction:column;align-items:stretch;gap:1vh;padding:1vh 1.5vw;background-size:100% 100%;background-position:center}#lessonPage.active{display:flex}.lesson-head{height:7vh;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.lesson-title{font-size:clamp(23px,3vw,44px);font-weight:700;text-transform:uppercase;color:#ffdf3e;-webkit-text-stroke:1px #143d85;text-shadow:2px 3px #7d2d9c,0 4px 5px #222}.lesson-picture-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 1vw}.lesson-picture{max-width:96vw;max-height:100%;width:auto;height:auto;object-fit:contain;border:5px solid white;border-radius:20px;box-shadow:0 0 0 4px #1475ce,0 8px 25px #123b8055}.lesson-sentence{display:none!important;width:min(94vw,1250px);margin:0 auto 1vh;flex:none;text-align:center;padding:clamp(8px,1.4vh,18px) 18px;border:3px solid white;border-radius:18px;background:#fff8e6f5;color:#123778;font-weight:700;font-size:clamp(20px,2.7vw,38px);line-height:1.12;box-shadow:0 4px 0 #e8a82c}
 /* OBJECTS ONLY PAGE: labeled objects + playground; no preposition example shown here. */
-#objectPage{align-items:stretch;justify-content:stretch;background-size:100% 100%;background-position:center}#objectPage.active{display:flex}.object-shell{position:relative;z-index:1;width:100%;height:100%;padding:1vh 2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0}.object-head{height:7vh;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.object-heading{font-size:clamp(23px,2.8vw,42px);font-weight:700;color:#ffdf3e;-webkit-text-stroke:1px #153c87;text-shadow:2px 3px #7d2d9c,0 4px 5px #333}.object-intro{flex:none;text-align:center;background:#fff4dded;border:2px solid white;border-radius:13px;padding:6px;font-size:clamp(14px,1.5vw,22px);font-weight:600;color:#123b7d}.object-gallery{height:17vh;min-height:100px;max-height:170px;display:flex;justify-content:center;align-items:stretch;gap:clamp(5px,.9vw,14px);flex:none}.gallery-item{flex:1;max-width:155px;min-width:0;background:#fff;border:3px solid #1475ce;border-radius:15px;box-shadow:0 3px 0 #0c4b91;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;gap:2px}.gallery-item img{width:100%;height:78%;object-fit:contain}.gallery-item span{font-size:clamp(13px,1.2vw,19px);font-weight:700;color:#123b7d;text-transform:capitalize}.playground-label{flex:none;color:#153d7b;font-size:clamp(14px,1.35vw,20px);font-weight:700;background:#fff4dddc;padding:4px 9px;border-radius:9px}.playground{position:relative;flex:1;min-height:100px;background:#fff5dfd9;border:3px dashed #0875ce;border-radius:18px;overflow:hidden;touch-action:none}.playground canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}.playground canvas.drawing{pointer-events:auto;cursor:crosshair}.movable{position:absolute;transform:translate(-50%,-50%);width:clamp(48px,7vw,100px);height:clamp(48px,7vw,100px);touch-action:none;user-select:none;z-index:3}.movable img{width:100%;height:100%;object-fit:contain;pointer-events:none}.resize-handle{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#ffcf27;border:2px solid white}.object-toolbar{flex:none;min-height:48px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}.tool-btn{font-size:clamp(11px,1vw,15px);padding:7px 13px}.tool-btn.green{background:#0a9a50}.tool-btn.active{background:#d94848}.tool-color{width:32px;height:32px;border:2px solid white;border-radius:7px}.tool-range{width:75px}
+#objectPage{align-items:stretch;justify-content:stretch;background-size:100% 100%;background-position:center}#objectPage.active{display:flex}.object-shell{position:relative;z-index:1;width:100%;height:100%;padding:1vh 2vw;display:flex;flex-direction:column;gap:.8vh;min-height:0}.object-head{height:7vh;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.object-heading{font-size:clamp(23px,2.8vw,42px);font-weight:700;color:#ffdf3e;-webkit-text-stroke:1px #153c87;text-shadow:2px 3px #7d2d9c,0 4px 5px #333}.object-intro{flex:none;text-align:center;background:#fff4dded;border:2px solid white;border-radius:13px;padding:6px;font-size:clamp(14px,1.5vw,22px);font-weight:600;color:#123b7d}.object-gallery{height:17vh;min-height:100px;max-height:170px;display:flex;justify-content:center;align-items:stretch;gap:clamp(5px,.9vw,14px);flex:none}.gallery-item{flex:1;max-width:155px;min-width:0;background:#fff;border:3px solid #1475ce;border-radius:15px;box-shadow:0 3px 0 #0c4b91;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;gap:2px}.gallery-item img{width:100%;height:78%;object-fit:contain}.gallery-item span{font-size:clamp(13px,1.2vw,19px);font-weight:700;color:#123b7d;text-transform:none}.playground-label{flex:none;color:#153d7b;font-size:clamp(14px,1.35vw,20px);font-weight:700;background:#fff4dddc;padding:4px 9px;border-radius:9px}.playground{position:relative;flex:1;min-height:100px;background:#fff5dfd9;border:3px dashed #0875ce;border-radius:18px;overflow:hidden;touch-action:none}.playground canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}.playground canvas.drawing{pointer-events:auto;cursor:crosshair}.movable{position:absolute;transform:translate(-50%,-50%);width:clamp(48px,7vw,100px);height:clamp(48px,7vw,100px);touch-action:none;user-select:none;z-index:3}.movable img{width:100%;height:100%;object-fit:contain;pointer-events:none}.resize-handle{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#ffcf27;border:2px solid white}.object-toolbar{flex:none;min-height:48px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}.tool-btn{font-size:clamp(11px,1vw,15px);padding:7px 13px}.tool-btn.green{background:#0a9a50}.tool-btn.active{background:#d94848}.tool-color{width:32px;height:32px;border:2px solid white;border-radius:7px}.tool-range{width:75px}
 @media(max-aspect-ratio:1/1){.board-shell{padding:1vh 1vw;gap:.7vh}.topbar{height:8vh}.nav{gap:4px}.nav-btn{padding:5px 8px;font-size:11px}.cards-grid{padding:0 .5vw;gap:.6vh .7vw}.prep-card{border-width:2px;border-radius:11px;padding:2px}.board-object-strip{height:17vh;min-height:92px}.object-chip{width:clamp(58px,16vw,105px);max-height:125px}.object-chip img{height:82%}.object-chip span{font-size:10px}.strip-title{font-size:13px}.lesson-head{height:auto;min-height:42px;flex-wrap:wrap}.lesson-title{font-size:22px}.lesson-sentence{font-size:clamp(17px,4vw,25px)}.object-shell{padding:1vh 1vw}.object-head{height:auto;min-height:42px;flex-wrap:wrap}.object-heading{font-size:21px}.object-gallery{height:15vh;min-height:90px;gap:4px}.gallery-item{padding:3px;border-width:2px}.gallery-item span{font-size:11px}.object-toolbar{gap:4px}.tool-btn{padding:6px 8px}}
 
 /* Object selection controls */
@@ -142,6 +142,9 @@
 #placeSettingsPage{z-index:90}
 #placeGamePage{z-index:85}
 .place-game-actions{display:flex;gap:6px;align-items:center}
+.place-mode-switch{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.place-mode-btn{border:2px solid #fff;border-radius:999px;padding:7px 13px;background:#174d87;color:#fff;font:700 clamp(11px,.95vw,14px) Fredoka,sans-serif;box-shadow:0 3px 0 #06376b;white-space:nowrap;touch-action:manipulation}
+.place-mode-btn.active{background:linear-gradient(#ffe16a,#f3a900);color:#17356c;box-shadow:0 3px 0 #a86a00}
 .place-game-actions .place-action-btn{white-space:nowrap}
 .place-settings-actions .place-action-btn{min-width:130px}
 .place-settings-status{min-height:20px;text-align:center;color:#17613d;font-weight:700;font-size:13px;margin-top:7px}
@@ -153,6 +156,8 @@
 .place-movable .place-delete{position:absolute;top:-25px;right:-25px;width:25px;height:25px;padding:0;border:2px solid white;border-radius:50%;background:#d93030;color:white;font:700 16px/1 Fredoka,sans-serif;box-shadow:0 2px 0 #084a8d;display:none;z-index:9}
 .place-movable.selected .place-delete{display:block}
 .place-object-tray{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;max-width:100%;align-items:center}.place-object-tray button{touch-action:manipulation;flex:0 0 clamp(58px,6vw,92px);width:clamp(58px,6vw,92px);height:42px;min-width:0;min-height:42px;overflow:hidden;box-sizing:border-box;padding:3px;display:grid;place-items:center}.place-object-tray button img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;min-width:0;min-height:0}
+.place-object-tray button{box-sizing:border-box;overflow:hidden}
+.place-object-tray button img{flex:none;object-fit:contain!important;object-position:center center!important}
 .place-stage{touch-action:none}
 .place-team-controls{justify-content:flex-end}
 .place-team-tools button{display:none!important}
@@ -182,19 +187,55 @@
 
 </style>
 
-<style id="lowercase-classroom-object-labels">
-/* Display classroom object names with lowercase initial letters in object activities. */
-#objectGallery .gallery-item span,
-#boardObjects .object-chip span,
-#lessonObjectTray .lesson-object-item span {
-  text-transform: lowercase !important;
+<style>
+
+/* Match the classroom playground selection and controls to the visible PNG/WebP pixels. */
+#objectPage .movable{pointer-events:none;overflow:visible}
+#objectPage .movable.selected{outline:none!important;border-radius:0!important}
+#objectPage .movable.selected img{filter:drop-shadow(0 0 2px #f4b900) drop-shadow(0 0 1px #f4b900)}
+#objectPage .movable .resize-handle{
+ left:var(--alpha-right,100%);right:auto;top:var(--alpha-bottom,100%);bottom:auto;
+ transform:translate(-50%,-50%);pointer-events:auto;z-index:60
+}
+#objectPage .movable .object-actions{
+ top:calc(var(--alpha-top,0%) - 30px);left:var(--alpha-right,100%);right:auto;
+ transform:translateX(-100%);pointer-events:auto
+}
+#objectPage .movable .object-actions button{pointer-events:auto}
+#objectPage .gallery-item span{ text-transform:none!important }
+
+/* Focused refinements: alpha-accurate object interaction and previous-slide navigation. */
+#lessonPage .lesson-prev-side{
+ position:absolute;left:1.2vw;top:50%;transform:translateY(-50%);z-index:10;
+ width:clamp(54px,5vw,76px);height:clamp(54px,5vw,76px);padding:0;
+ border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(27px,3vw,42px);line-height:1;
+ background:linear-gradient(#238fe0,#0864b8);
+ box-shadow:0 4px 0 #06477f,0 5px 12px #0004;
+}
+#lessonPage .lesson-prev-side:active{transform:translateY(calc(-50% + 2px))}
+#lessonPage .lesson-prev-side:disabled{opacity:.35;pointer-events:none}
+.place-movable{overflow:visible}
+.place-movable.selected{outline:none!important;border-radius:0!important}
+.place-movable.selected img{
+ filter:drop-shadow(0 0 2px #f4b900) drop-shadow(0 0 1px #f4b900);
+}
+.place-movable .place-resize-handle{
+ left:var(--alpha-right,100%);right:auto;
+ top:var(--alpha-bottom,100%);bottom:auto;
+ transform:translate(-50%,-50%);
+}
+.place-movable .place-layer-actions{
+ top:calc(var(--alpha-top,0%) - 30px);
+ left:var(--alpha-right,100%);right:auto;
+ transform:translateX(-100%);
 }
 </style>
 
 </head><body>
 <section id="titlePage" class="page active"><img id="titleArt" alt="Preposition Adventure title screen"><button id="startOverlay" aria-label="Start Learning" title="Start Learning"></button></section>
 <section id="boardPage" class="page"><img class="classroom-bg" id="boardBg" alt=""/><div class="board-shell"><div class="topbar"><div class="heading">PREPOSITIONS</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="nav-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="nav-btn" onclick="goObjects()">NEXT: OBJECTS →</button></div></div><div class="cards-grid" id="cardsGrid"></div><div class="board-object-strip"><div class="strip-title">MEET THE CLASSROOM OBJECTS</div><div class="object-row" id="boardObjects"></div></div></div></section>
-<section id="lessonPage" class="page"><div class="lesson-head"><div class="lesson-title" id="lessonTitle">IN</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button></div></div><div class="lesson-picture-wrap"><img id="lessonImage" class="lesson-picture" alt="Preposition example"></div><div id="lessonObjectTray" class="lesson-object-tray" aria-label="Classroom objects"></div><button class="lesson-next-btn lesson-next-side" id="nextLessonBtn" type="button" onclick="nextLesson()" aria-label="Next preposition">➜</button><div id="lessonSentence" class="lesson-sentence" hidden></div></section>
+<section id="lessonPage" class="page"><div class="lesson-head"><div class="lesson-title" id="lessonTitle">IN</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button></div></div><div class="lesson-picture-wrap"><img id="lessonImage" class="lesson-picture" alt="Preposition example"></div><div id="lessonObjectTray" class="lesson-object-tray" aria-label="Classroom objects"></div><button class="lesson-next-btn lesson-prev-side" id="prevLessonBtn" type="button" onclick="previousLesson()" aria-label="Previous preposition">←</button><button class="lesson-next-btn lesson-next-side" id="nextLessonBtn" type="button" onclick="nextLesson()" aria-label="Next preposition">➜</button><div id="lessonSentence" class="lesson-sentence" hidden></div></section>
 <section id="objectPage" class="page"><img class="classroom-bg" id="objectBg" alt=""/><div class="object-shell"><div class="object-head"><div class="object-heading">MEET THE CLASSROOM OBJECTS</div><div class="nav"><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button></div></div><div class="object-intro">Look at each object. Select one to add it to the classroom playground.</div><div class="object-gallery" id="objectGallery"></div><div class="playground-label">OBJECT PLAYGROUND — drag, select, and resize</div><div class="playground" id="playground"><canvas id="drawCanvas"></canvas></div><div class="object-toolbar"><button class="tool-btn" id="penBtn" onclick="setPen(true)">✎ PEN</button><input class="tool-color" id="penColor" type="color" value="#e53935" aria-label="Pen color"><label style="color:#123b7d;font-weight:700">Size <input class="tool-range" id="penSize" type="range" min="2" max="20" value="5"></label><button class="tool-btn" onclick="setPen(false)">MOVE OBJECTS</button><button class="tool-btn" onclick="eraseDrawing()">ERASER</button><button class="tool-btn" onclick="clearPlayground()">CLEAR</button></div></div><button id="placeLaunchBtn" type="button" onclick="openPlaceSettingsPage()">🏆 NEXT: PLACE IT TO WIN IT!</button></section>
 
 <!-- Additional final slide: premium Place It to Win It challenge. Existing game pages above are retained. -->
@@ -248,7 +289,7 @@ The cat is behind the tree.</textarea><p class="place-note">Edit, add, or remove
  </div>
 </section>
 
-<section id="placeGamePage" class="page"><div class="place-game-top"><div class="place-game-brand">🏆 PLACE IT TO WIN IT!</div><div class="place-game-actions"><button class="place-action-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="place-action-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="place-action-btn" onclick="togglePlaceMusic()">♫ MUSIC</button><button class="place-action-btn gold" onclick="exitPlaceItGame()">✕ EXIT GAME</button></div></div><div id="placeTeamGrid" class="place-team-grid"></div></section>
+<section id="placeGamePage" class="page"><div class="place-game-top"><div class="place-game-brand">🏆 PLACE IT TO WIN IT!</div><div class="place-mode-switch" role="group" aria-label="Game screen mode"><button type="button" id="placeModeOne" class="place-mode-btn" onclick="setPlaceMode('one')">ONE SCREEN</button><button type="button" id="placeModeTwo" class="place-mode-btn active" onclick="setPlaceMode('two')">TWO SCREENS</button></div><div class="place-game-actions"><button class="place-action-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="place-action-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="place-action-btn" onclick="togglePlaceMusic()">♫ MUSIC</button><button class="place-action-btn gold" onclick="exitPlaceItGame()">✕ EXIT GAME</button></div></div><div id="placeTeamGrid" class="place-team-grid"></div></section>
 <div id="placeFinalScores"><div class="place-final-card"><h2>🏆 CHALLENGE COMPLETE!</h2><div id="placeFinalResults" class="place-final-results"></div><div id="placeFinalWinner" class="place-final-winner"></div><button class="place-action-btn" onclick="playPlaceAgain()">↻ PLAY AGAIN</button> <button class="place-action-btn gold" onclick="exitPlaceItGame()">BACK TO GAME</button></div></div>
 <audio id="placeGameMusic" src="music.mp3" loop preload="none"></audio>
 
@@ -279,7 +320,7 @@ function goBoard(){showPage('boardPage')}function goTitle(){showPage('titlePage'
 $('startOverlay').addEventListener('click',goBoard);
 function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.().catch(()=>{})}}
 function makeCard(c){const b=document.createElement('button');b.className='prep-card';b.title='Open '+c.name+' example';const im=document.createElement('img');im.src=c.src;im.alt=c.name+' example';b.append(im);b.addEventListener('click',()=>openLesson(c.name));$('cardsGrid').append(b)}
-function makeObjectChip(name,src,parent,addToPlayground=false){const b=document.createElement(addToPlayground?'button':'div');b.className=addToPlayground?'gallery-item':'object-chip';const im=document.createElement('img');im.src=src;im.alt=name;im.onerror=()=>{im.style.display='none'};const label=document.createElement('span');label.textContent=name.toLowerCase();b.append(im,label);if(addToPlayground)b.addEventListener('click',()=>addObject(name));parent.append(b)}
+function makeObjectChip(name,src,parent,addToPlayground=false){const b=document.createElement(addToPlayground?'button':'div');b.className=addToPlayground?'gallery-item':'object-chip';const im=document.createElement('img');im.src=src;im.alt=name;im.onerror=()=>{im.style.display='none'};const label=document.createElement('span');label.textContent=name.charAt(0).toLowerCase()+name.slice(1);b.append(im,label);if(addToPlayground)b.addEventListener('click',()=>addObject(name));parent.append(b)}
 
 const defaultCards = cards.slice();
 const defaultSentenceMap = {...sentenceMap};
@@ -290,7 +331,7 @@ function renderLessonObjects(){
  Object.entries(objects).forEach(([name,src])=>{
   const item=document.createElement('div');item.className='lesson-object-item';
   const im=document.createElement('img');im.src=src;im.alt=name;
-  const label=document.createElement('span');label.textContent=name.toLowerCase();
+  const label=document.createElement('span');label.textContent=name;
   item.append(im,label);tray.append(item);
  });
 }
@@ -308,7 +349,13 @@ function renderLesson(){
  const btn=$('nextLessonBtn');
  btn.innerHTML='➜';
  btn.setAttribute('aria-label',currentLessonIndex===cards.length-1?'Go to classroom objects':'Next preposition');
+ const prev=$('prevLessonBtn');
+ if(prev){prev.innerHTML='←';prev.disabled=false;prev.setAttribute('aria-label',currentLessonIndex===0?'Back to preposition list':'Previous preposition');}
  showPage('lessonPage');
+}
+function previousLesson(){
+ if(currentLessonIndex>0){currentLessonIndex--;renderLesson();}
+ else{backToBoard();}
 }
 function nextLesson(){
  if(currentLessonIndex<cards.length-1){currentLessonIndex++;renderLesson();}
@@ -328,7 +375,7 @@ function addObject(name){
  front.addEventListener('pointerdown',e=>e.stopPropagation());front.addEventListener('click',e=>{e.stopPropagation();el.style.zIndex=++z;selectObject(el,false);});
  const back=document.createElement('button');back.type='button';back.title='Send to back';back.setAttribute('aria-label','Send to back');back.textContent='↓';
  back.addEventListener('pointerdown',e=>e.stopPropagation());back.addEventListener('click',e=>{e.stopPropagation();const others=[...stage.querySelectorAll('.movable')].filter(x=>x!==el);const lowest=others.length?Math.min(...others.map(x=>Number(x.style.zIndex)||1)):1;el.style.zIndex=Math.max(1,lowest-1);selectObject(el,false);});
- actions.append(front,back,del);el.append(im,h,actions);stage.append(el);attachMove(el);selectObject(el);
+ actions.append(front,back,del);el.append(im,h,actions);stage.append(el);cachePlaceObjectAlpha(el);setupPlaygroundAlphaInteraction(stage);selectObject(el);
 }
 function selectObject(el){
  // Selection only controls the highlight and action buttons. Layer order changes
@@ -516,7 +563,7 @@ function renderSharedObjectCatalogs(){
  const board=$('boardObjects'),gallery=$('objectGallery'),lesson=$('lessonObjectTray');
  if(board){board.innerHTML='';placeObjectRecords.forEach(o=>makeObjectChip(o.name,o.src,board));}
  if(gallery){gallery.innerHTML='';placeObjectRecords.forEach(o=>makeObjectChip(o.name,o.src,gallery,true));}
- if(lesson){lesson.innerHTML='';placeObjectRecords.forEach(o=>{const item=document.createElement('div');item.className='lesson-object-item';const im=document.createElement('img');im.src=o.src;im.alt=o.name;const label=document.createElement('span');label.textContent=o.name;item.append(im,label);lesson.append(item);});}
+ if(lesson){lesson.innerHTML='';placeObjectRecords.forEach(o=>{const item=document.createElement('div');item.className='lesson-object-item';const im=document.createElement('img');im.src=o.src;im.alt=o.name;const label=document.createElement('span');label.textContent=o.name.charAt(0).toLowerCase()+o.name.slice(1);item.append(im,label);lesson.append(item);});}
 }
 function applyPlaceObjectRecords(records){
  Object.keys(objects).forEach(k=>delete objects[k]);
@@ -563,6 +610,8 @@ const PLACE_ORIGINAL_OBJECTS=Object.entries(objects).map(([name,src])=>({name,sr
 /* PLACE IT TO WIN IT — revised premium game module. */
 const placeObjectNames=['ball','bird','cat','chair','box','table','tree'];
 let placeTeamsState=[],placeMusic=$('placeGameMusic'),placeToastTimer=null;
+let placeGameMode='two';
+const placeStagePointerStates=new WeakMap();
 let placeSettingsReturn='placeTitlePage';
 const PLACE_STORAGE_KEY='teacherKhen_prepositionAdventure_placeSettings_v3';
 const PLACE_DEFAULT_QUESTIONS=[
@@ -662,6 +711,19 @@ function importPlaceSettings(event){
  reader.onerror=()=>{alert('The selected file could not be read.');event.target.value=''};
  reader.readAsText(file);
 }
+function setPlaceMode(mode){
+ if(mode!=='one'&&mode!=='two')return;
+ if(placeGameMode===mode&&$('placeGamePage').classList.contains('active'))return;
+ const running=$('placeGamePage').classList.contains('active');
+ if(running&&!confirm('Changing screen mode will restart the current game. Continue?'))return;
+ placeGameMode=mode;
+ if(running)startPlaceItGame();
+ else updatePlaceModeButtons();
+}
+function updatePlaceModeButtons(){
+ $('placeModeOne')?.classList.toggle('active',placeGameMode==='one');
+ $('placeModeTwo')?.classList.toggle('active',placeGameMode==='two');
+}
 function startPlaceItGame(){
  const raw=$('placeQuestionInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(!raw.length){alert('Please add at least one sentence in Settings.');return}
@@ -669,7 +731,9 @@ function startPlaceItGame(){
  persistPlaceSettings();
  const sameOrder=$('placeSameQuestions')?.checked!==false;
  let teamQuestions;
- if(sameOrder){
+ if(placeGameMode==='one'){
+  teamQuestions=[raw.slice()];
+ }else if(sameOrder){
   const shared=raw.slice();
   teamQuestions=[shared.slice(),shared.slice()];
  }else{
@@ -682,8 +746,10 @@ function startPlaceItGame(){
   }
   teamQuestions=[firstOrder,secondOrder];
  }
- placeTeamsState=Array.from({length:2},(_,i)=>({id:i,name:`TEAM ${i+1}`,score:0,index:0,questions:teamQuestions[i],selected:null,z:5,objects:[],done:false,showSentence:true}));
- $('placeTeamGrid').classList.remove('one-team');renderPlaceTeams();$('placeFinalScores').classList.remove('active');showPage('placeGamePage');
+ const teamCount=placeGameMode==='one'?1:2;
+ placeTeamsState=Array.from({length:teamCount},(_,i)=>({id:i,name:placeGameMode==='one'?'PLAYER / CLASS':`TEAM ${i+1}`,score:0,index:0,questions:teamQuestions[i],selected:null,z:5,objects:[],done:false,showSentence:true}));
+ $('placeTeamGrid').classList.toggle('one-team',placeGameMode==='one');
+ updatePlaceModeButtons();renderPlaceTeams();$('placeFinalScores').classList.remove('active');showPage('placeGamePage');
  placeMusic.volume=.28;placeMusic.currentTime=0;placeMusic.play().catch(()=>placeToast('Add music.mp3 beside the HTML file to enable music.'));
 }
 function renderPlaceTeams(){
@@ -692,6 +758,7 @@ function renderPlaceTeams(){
   const card=document.createElement('article');card.className='place-team-card';card.id=`place-team-card-${t.id}`;
   card.innerHTML=`<div class="place-team-scorebar"><div class="place-team-name">${t.name}</div><div class="place-score-pill">SCORE <span class="place-score-number" id="place-score-${t.id}">0</span><button class="place-point-btn" type="button" onclick="awardPlacePoint(${t.id})">＋ POINT</button></div></div><div class="place-question" id="place-question-${t.id}"></div><div style="display:flex;justify-content:center"><button class="place-sentence-toggle" id="place-sentence-toggle-${t.id}" type="button" onclick="togglePlaceSentence(${t.id})">SENTENCE: ON</button></div><div class="place-question-index" id="place-index-${t.id}"></div><div class="place-stage" id="place-stage-${t.id}"><div class="place-stage-hint">Choose an object below. Drag it, then use the yellow corner handle to resize!</div></div><div class="place-object-tray" id="place-tray-${t.id}"></div><div class="place-team-controls"><div class="place-team-tools"><button class="place-delete-selected" onclick="deletePlaceObject(${t.id})">DELETE</button><button class="place-clear" onclick="clearPlaceObjects(${t.id})">CLEAR</button></div><button class="place-next-btn" id="place-next-${t.id}" onclick="nextPlaceQuestion(${t.id})">NEXT QUESTION →</button></div><div class="place-team-done">✓ TEAM FINISHED ALL QUESTIONS</div>`;
   grid.append(card);
+  setupPlaceStageMultiTouch($(`place-stage-${t.id}`),t.id);
   const tray=$(`place-tray-${t.id}`);
   placeObjectRecords.forEach(({name,src})=>{
    const b=document.createElement('button');b.type='button';b.title='Add '+name;
@@ -743,40 +810,164 @@ function selectPlaceObject(id,el){
  const t=getPlaceTeam(id);if(!t)return;
  t.objects.forEach(o=>o.classList.remove('selected'));t.selected=el||null;if(el)el.classList.add('selected');
 }
+function applyPlaceObjectOrder(t,ordered){
+ if(!t)return;
+ ordered.forEach((obj,index)=>{obj.style.zIndex=String((index+1)*10);});
+ t.objects=ordered;t.z=ordered.length*10;
+}
 function bringPlaceObjectForward(id,el){
  const t=getPlaceTeam(id);if(!t||!t.objects.includes(el))return;
- t.z=Math.max(t.z,...t.objects.map(o=>parseInt(o.style.zIndex)||1))+1;el.style.zIndex=String(t.z);selectPlaceObject(id,el);
+ const ordered=t.objects.filter(o=>o!==el);ordered.push(el);
+ applyPlaceObjectOrder(t,ordered);selectPlaceObject(id,el);
 }
 function sendPlaceObjectBackward(id,el){
  const t=getPlaceTeam(id);if(!t||!t.objects.includes(el))return;
- const others=t.objects.filter(o=>o!==el);const min=others.length?Math.min(...others.map(o=>parseInt(o.style.zIndex)||1)):1;
- el.style.zIndex=String(Math.max(1,min-1));selectPlaceObject(id,el);
+ const ordered=[el,...t.objects.filter(o=>o!==el)];
+ applyPlaceObjectOrder(t,ordered);selectPlaceObject(id,el);
 }
 function removePlaceObject(id,el){
  const t=getPlaceTeam(id);if(!t)return;el.remove();t.objects=t.objects.filter(o=>o!==el);if(t.selected===el)t.selected=null;
 }
-function setupPlaceObjectInteraction(id,el){
- let start=null;
- el.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.place-delete'))return;
-  e.preventDefault();selectPlaceObject(id,el);
-  const rect=el.parentElement.getBoundingClientRect();
-  start={x:e.clientX,y:e.clientY,left:parseFloat(el.style.left),top:parseFloat(el.style.top),w:el.getBoundingClientRect().width,resize:e.target.classList.contains('place-resize-handle'),rect};
-  el.setPointerCapture(e.pointerId);
- });
- el.addEventListener('pointermove',e=>{
-  if(!start||!el.hasPointerCapture(e.pointerId))return;
-  const dx=e.clientX-start.x,dy=e.clientY-start.y;
-  if(start.resize){
-   const size=Math.max(36,Math.min(start.rect.width*.48,start.w+Math.max(dx,dy)));
+
+
+const playgroundPointerStates=new WeakMap();
+function findPlaygroundObjectAt(stage,clientX,clientY){
+ return [...stage.querySelectorAll('.movable')]
+  .sort((a,b)=>(Number(b.style.zIndex)||0)-(Number(a.style.zIndex)||0))
+  .find(el=>el.isConnected&&placeObjectContainsPoint(el,clientX,clientY))||null;
+}
+function setupPlaygroundAlphaInteraction(stage){
+ if(!stage||playgroundPointerStates.has(stage))return;
+ const activePointers=new Map();
+ playgroundPointerStates.set(stage,activePointers);
+ stage.addEventListener('pointerdown',e=>{
+  if(penMode||e.target.closest('.object-actions'))return;
+  const handle=e.target.closest('.resize-handle');
+  const el=handle?handle.closest('.movable'):findPlaygroundObjectAt(stage,e.clientX,e.clientY);
+  if(!el||!stage.contains(el))return;
+  e.preventDefault();selectObject(el);
+  const rect=stage.getBoundingClientRect(),box=el.getBoundingClientRect();
+  activePointers.set(e.pointerId,{
+   el,startX:e.clientX,startY:e.clientY,
+   left:parseFloat(el.style.left)||50,top:parseFloat(el.style.top)||50,
+   width:box.width,rect,resize:!!handle
+  });
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+ },{passive:false});
+ stage.addEventListener('pointermove',e=>{
+  const state=activePointers.get(e.pointerId);if(!state)return;
+  e.preventDefault();
+  const {el,rect}=state;if(!el.isConnected){activePointers.delete(e.pointerId);return;}
+  const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
+  if(state.resize){
+   const size=Math.max(35,Math.min(rect.width*.4,state.width+Math.max(dx,dy)));
    el.style.width=size+'px';el.style.height=size+'px';
   }else{
-   el.style.left=Math.max(5,Math.min(95,start.left+dx/start.rect.width*100))+'%';
-   el.style.top=Math.max(7,Math.min(93,start.top+dy/start.rect.height*100))+'%';
+   el.style.left=Math.max(5,Math.min(95,state.left+dx/rect.width*100))+'%';
+   el.style.top=Math.max(7,Math.min(93,state.top+dy/rect.height*100))+'%';
   }
- });
- const done=e=>{if(start){start=null;if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId)}};
- el.addEventListener('pointerup',done);el.addEventListener('pointercancel',done);
+ },{passive:false});
+ const finish=e=>{
+  if(!activePointers.has(e.pointerId))return;
+  activePointers.delete(e.pointerId);
+  try{if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId)}catch(err){}
+ };
+ stage.addEventListener('pointerup',finish);
+ stage.addEventListener('pointercancel',finish);
+ stage.addEventListener('lostpointercapture',e=>activePointers.delete(e.pointerId));
+}
+
+function cachePlaceObjectAlpha(el){
+ const img=el.querySelector('img');if(!img)return;
+ const build=()=>{
+  try{
+   const w=128,h=128,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+   const pixels=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1;
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(pixels[(y*w+x)*4+3]>18){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+   }
+   if(maxX<0){el._placeAlpha=null;return;}
+   el._placeAlpha={w,h,pixels,minX,minY,maxX,maxY};
+   const box=img.getBoundingClientRect();
+   const naturalRatio=img.naturalWidth/(img.naturalHeight||1);
+   let drawW=box.width,drawH=box.height,offsetX=0,offsetY=0;
+   if(naturalRatio>box.width/box.height){drawH=box.width/naturalRatio;offsetY=(box.height-drawH)/2;}
+   else{drawW=box.height*naturalRatio;offsetX=(box.width-drawW)/2;}
+   const left=(offsetX+drawW*minX/w)/box.width*100;
+   const top=(offsetY+drawH*minY/h)/box.height*100;
+   const right=(offsetX+drawW*(maxX+1)/w)/box.width*100;
+   const bottom=(offsetY+drawH*(maxY+1)/h)/box.height*100;
+   el.style.setProperty('--alpha-left',left+'%');el.style.setProperty('--alpha-top',top+'%');
+   el.style.setProperty('--alpha-right',right+'%');el.style.setProperty('--alpha-bottom',bottom+'%');
+  }catch(err){
+   // If a browser blocks pixel reads, keep the object usable with its normal image bounds.
+   el._placeAlpha=null;
+  }
+ };
+ if(img.complete&&img.naturalWidth)build();else img.addEventListener('load',build,{once:true});
+}
+function placeObjectContainsPoint(el,clientX,clientY){
+ const img=el.querySelector('img'),a=el._placeAlpha;
+ if(!img||!a)return true;
+ const r=img.getBoundingClientRect();
+ const ratio=img.naturalWidth/(img.naturalHeight||1);
+ let dw=r.width,dh=r.height,ox=0,oy=0;
+ if(ratio>r.width/r.height){dh=r.width/ratio;oy=(r.height-dh)/2;}
+ else{dw=r.height*ratio;ox=(r.width-dw)/2;}
+ const x=clientX-r.left-ox,y=clientY-r.top-oy;
+ if(x<0||y<0||x>=dw||y>=dh)return false;
+ const px=Math.max(0,Math.min(a.w-1,Math.floor(x/dw*a.w)));
+ const py=Math.max(0,Math.min(a.h-1,Math.floor(y/dh*a.h)));
+ return a.pixels[(py*a.w+px)*4+3]>18;
+}
+function findPlaceObjectAt(stage,clientX,clientY){
+ const teamId=Number(stage.id.replace('place-stage-',''));
+ const t=getPlaceTeam(teamId);if(!t)return null;
+ return [...t.objects].sort((a,b)=>(Number(b.style.zIndex)||0)-(Number(a.style.zIndex)||0))
+  .find(el=>el.isConnected&&placeObjectContainsPoint(el,clientX,clientY))||null;
+}
+function setupPlaceObjectInteraction(id,el){
+ const stage=el.parentElement;
+ cachePlaceObjectAlpha(el);
+ if(stage&&!placeStagePointerStates.has(stage))setupPlaceStageMultiTouch(stage,id);
+}
+function setupPlaceStageMultiTouch(stage,id){
+ if(!stage||placeStagePointerStates.has(stage))return;
+ const activePointers=new Map();
+ placeStagePointerStates.set(stage,activePointers);
+ stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.place-layer-actions'))return;
+  const handle=e.target.closest('.place-resize-handle');
+  const team=getPlaceTeam(id);if(!team||team.done)return;
+  const el=handle?handle.closest('.place-movable'):findPlaceObjectAt(stage,e.clientX,e.clientY);
+  if(!el||!stage.contains(el))return;
+  e.preventDefault();selectPlaceObject(id,el);
+  const rect=stage.getBoundingClientRect(),box=el.getBoundingClientRect();
+  activePointers.set(e.pointerId,{el,startX:e.clientX,startY:e.clientY,left:parseFloat(el.style.left)||50,top:parseFloat(el.style.top)||55,width:box.width,rect,resize:!!handle});
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+ },{passive:false});
+ stage.addEventListener('pointermove',e=>{
+  const state=activePointers.get(e.pointerId);if(!state)return;
+  e.preventDefault();
+  const {el,rect}=state;if(!el.isConnected){activePointers.delete(e.pointerId);return;}
+  const dx=e.clientX-state.startX,dy=e.clientY-state.startY;
+  if(state.resize){
+   const size=Math.max(36,Math.min(rect.width*.48,state.width+Math.max(dx,dy)));
+   el.style.width=size+'px';el.style.height=size+'px';
+  }else{
+   el.style.left=Math.max(5,Math.min(95,state.left+dx/rect.width*100))+'%';
+   el.style.top=Math.max(7,Math.min(93,state.top+dy/rect.height*100))+'%';
+  }
+ },{passive:false});
+ const finish=e=>{
+  if(!activePointers.has(e.pointerId))return;
+  activePointers.delete(e.pointerId);
+  try{if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId)}catch(err){}
+ };
+ stage.addEventListener('pointerup',finish);
+ stage.addEventListener('pointercancel',finish);
+ stage.addEventListener('lostpointercapture',e=>activePointers.delete(e.pointerId));
 }
 function deletePlaceObject(id){const t=getPlaceTeam(id);if(t&&t.selected)removePlaceObject(id,t.selected)}
 function clearPlaceObjects(id){const t=getPlaceTeam(id);if(!t)return;t.objects.forEach(o=>o.remove());t.objects=[];t.selected=null}
@@ -784,14 +975,15 @@ function checkPlaceGameFinished(){if(placeTeamsState.length&&placeTeamsState.eve
 function showPlaceFinalScores(){
  const box=$('placeFinalResults');box.innerHTML='';
  placeTeamsState.forEach(t=>{const d=document.createElement('div');d.className='place-final-team';const strong=document.createElement('strong');strong.textContent=t.score;d.append(document.createTextNode(t.name),strong,document.createTextNode('POINTS'));box.append(d)});
- if(placeTeamsState[0].score===placeTeamsState[1].score)$('placeFinalWinner').textContent='🤝 It’s a tie!';
+ if(placeTeamsState.length===1)$('placeFinalWinner').textContent='⭐ Great job! You completed the activity!';
+ else if(placeTeamsState[0].score===placeTeamsState[1].score)$('placeFinalWinner').textContent='🤝 It’s a tie!';
  else $('placeFinalWinner').textContent=`🏆 ${placeTeamsState.reduce((a,b)=>a.score>b.score?a:b).name} WINS!`;
  $('placeFinalScores').classList.add('active');
 }
 function playPlaceAgain(){startPlaceItGame()}
 function togglePlaceMusic(){if(placeMusic.paused){placeMusic.play().then(()=>placeToast('Music on')).catch(()=>placeToast('Add music.mp3 beside the HTML file.'))}else{placeMusic.pause();placeToast('Music off')}}
 function exitPlaceItGame(){placeMusic.pause();placeMusic.currentTime=0;$('placeFinalScores').classList.remove('active');showPage('placeTitlePage')}
-function openPlaceTitle(){loadPlaceSettingsFromStorage();showPage('placeTitlePage')}
+function openPlaceTitle(){loadPlaceSettingsFromStorage();updatePlaceModeButtons();showPage('placeTitlePage')}
 function launchPlaceTitle(){openPlaceTitle()}
 
 /* Launch the dedicated game title screen from the existing classroom playground. */
