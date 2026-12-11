@@ -48,6 +48,11 @@
 #lessonPage .lesson-next-side:active{transform:translateY(calc(-50% + 2px))}
 #lessonPage .lesson-sentence,#lessonPage .lesson-object-tray,#lessonPage .lesson-controls{display:none!important}
 @media(max-aspect-ratio:1/1){#lessonPage .lesson-picture-wrap{inset:7vh 0 0;padding:0 12vw 1vh}#lessonPage .lesson-picture{max-width:84vw;max-height:90vh}#lessonPage .lesson-next-side{right:2vw;width:56px;height:56px;font-size:32px}}
+
+/* Premium logout access on every game screen */
+.premium-logout-nav{background:linear-gradient(#168fe8,#0758ae)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 3px 0 #073e7b!important;white-space:nowrap}
+.premium-logout-title{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:95;padding:9px 16px;border:2px solid #fff;border-radius:999px;background:linear-gradient(#168fe8,#0758ae);color:#fff;font:700 14px Fredoka,sans-serif;box-shadow:0 3px 0 #073e7b;cursor:pointer;touch-action:manipulation}
+/* Keep the original full-screen fixed positioning of both title pages. */
 </style><style>
 /* Keep the PREPOSITIONS heading clear of the right-side navigation buttons. */
 #boardPage .topbar .heading{position:absolute;left:0;top:50%;transform:translateY(-50%);text-align:left;white-space:nowrap;max-width:42%;overflow:visible}
@@ -85,9 +90,9 @@
 .place-action-btn{border:3px solid #fff;border-radius:999px;padding:9px 20px;background:linear-gradient(#168fe8,#0758ae);color:white;font:700 17px Fredoka,sans-serif;box-shadow:0 4px 0 #073e7b}
 .place-action-btn.gold{background:linear-gradient(#ffe16a,#f3a900);color:#17356c;box-shadow:0 4px 0 #a86a00}
 #placeGamePage{justify-content:flex-start;gap:1vh;padding:1vh 1vw;background:linear-gradient(135deg,#08275c,#1678b7)}
-.place-game-top{height:6vh;min-height:42px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;color:white}
+.place-game-top{height:auto;min-height:42px;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:white}
 .place-game-brand{font:700 clamp(18px,2.2vw,31px) Fredoka,sans-serif;text-shadow:0 3px #06376b}
-.place-game-actions{display:flex;gap:6px}
+.place-game-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0;max-width:100%}
 .place-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw;flex:1;min-height:0;width:100%}
 .place-team-grid.one-team{grid-template-columns:minmax(0,1fr);max-width:1250px;margin:auto}
 .place-team-card{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px;background:linear-gradient(#fff9e8,#ffe4b7);border:4px solid #ffcf39;border-radius:18px;box-shadow:0 5px 0 #a75e22}
@@ -145,7 +150,8 @@
 .place-mode-switch{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
 .place-mode-btn{border:2px solid #fff;border-radius:999px;padding:7px 13px;background:#174d87;color:#fff;font:700 clamp(11px,.95vw,14px) Fredoka,sans-serif;box-shadow:0 3px 0 #06376b;white-space:nowrap;touch-action:manipulation}
 .place-mode-btn.active{background:linear-gradient(#ffe16a,#f3a900);color:#17356c;box-shadow:0 3px 0 #a86a00}
-.place-game-actions .place-action-btn{white-space:nowrap}
+.place-game-actions .place-action-btn{white-space:nowrap;flex:0 0 auto}
+.place-game-actions .premium-logout-action{background:linear-gradient(#168fe8,#0758ae);color:#fff;box-shadow:0 4px 0 #073e7b}
 .place-settings-actions .place-action-btn{min-width:130px}
 .place-settings-status{min-height:20px;text-align:center;color:#17613d;font-weight:700;font-size:13px;margin-top:7px}
 .place-object{display:none}
@@ -235,11 +241,39 @@
 }
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="premiumMembershipGateStyles">
+#premiumMembershipGate{position:fixed;z-index:2147483000;inset:0;background:linear-gradient(135deg,#10245af2,#273d7ff2);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Comic Neue','Fredoka',sans-serif;box-sizing:border-box}
+#premiumMembershipGate *{box-sizing:border-box}
+#premiumMembershipGate .premium-gate-card{width:min(92vw,440px);max-height:94vh;overflow:auto;background:#fffdf2;border:5px solid #fff;border-radius:26px;padding:clamp(20px,4vw,30px);box-shadow:0 12px 32px #0005;text-align:center;color:#203052}
+#premiumMembershipGate h2{margin:0 0 10px;color:#21427e;font-size:clamp(25px,4vw,34px);font-weight:800}
+#premiumMembershipGate p{font-size:clamp(15px,2vw,18px);font-weight:700;line-height:1.35;margin:0 0 16px}
+#premiumMembershipGate input{width:100%;padding:14px;border:2px solid #c6d7f4;border-radius:12px;margin:7px 0;font:700 17px 'Comic Neue','Fredoka',sans-serif;min-height:48px}
+#premiumMembershipGate button{width:100%;min-height:48px;margin-top:9px;padding:12px 18px;border:3px solid #fff;border-radius:999px;background:linear-gradient(135deg,#ffdc38,#ff982a);color:#5c3010;font:800 17px 'Comic Neue','Fredoka',sans-serif;cursor:pointer}
+#premiumMembershipGate button.secondary{background:#fff;color:#244078;border-color:#c6dcff}
+#premiumMembershipGate button:disabled{opacity:.65;cursor:wait}
+#premiumGateMessage{min-height:24px;margin-top:12px;font-size:14px;font-weight:800;color:#a93424;overflow-wrap:anywhere}
+
+</style>
 </head><body>
-<section id="titlePage" class="page active"><img id="titleArt" alt="Preposition Adventure title screen"><button id="startOverlay" aria-label="Start Learning" title="Start Learning"></button></section>
-<section id="boardPage" class="page"><img class="classroom-bg" id="boardBg" alt=""/><div class="board-shell"><div class="topbar"><div class="heading">PREPOSITIONS</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="nav-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="nav-btn" onclick="goObjects()">NEXT: OBJECTS →</button></div></div><div class="cards-grid" id="cardsGrid"></div><div class="board-object-strip"><div class="strip-title">MEET THE CLASSROOM OBJECTS</div><div class="object-row" id="boardObjects"></div></div></div></section>
-<section id="lessonPage" class="page"><div class="lesson-head"><div class="lesson-title" id="lessonTitle">IN</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button></div></div><div class="lesson-picture-wrap"><img id="lessonImage" class="lesson-picture" alt="Preposition example"></div><div id="lessonObjectTray" class="lesson-object-tray" aria-label="Classroom objects"></div><button class="lesson-next-btn lesson-prev-side" id="prevLessonBtn" type="button" onclick="previousLesson()" aria-label="Previous preposition">←</button><button class="lesson-next-btn lesson-next-side" id="nextLessonBtn" type="button" onclick="nextLesson()" aria-label="Next preposition">➜</button><div id="lessonSentence" class="lesson-sentence" hidden></div></section>
-<section id="objectPage" class="page"><img class="classroom-bg" id="objectBg" alt=""/><div class="object-shell"><div class="object-head"><div class="object-heading">MEET THE CLASSROOM OBJECTS</div><div class="nav"><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button></div></div><div class="object-intro">Look at each object. Select one to add it to the classroom playground.</div><div class="object-gallery" id="objectGallery"></div><div class="playground-label">OBJECT PLAYGROUND — drag, select, and resize</div><div class="playground" id="playground"><canvas id="drawCanvas"></canvas></div><div class="object-toolbar"><button class="tool-btn" id="penBtn" onclick="setPen(true)">✎ PEN</button><input class="tool-color" id="penColor" type="color" value="#e53935" aria-label="Pen color"><label style="color:#123b7d;font-weight:700">Size <input class="tool-range" id="penSize" type="range" min="2" max="20" value="5"></label><button class="tool-btn" onclick="setPen(false)">MOVE OBJECTS</button><button class="tool-btn" onclick="eraseDrawing()">ERASER</button><button class="tool-btn" onclick="clearPlayground()">CLEAR</button></div></div><button id="placeLaunchBtn" type="button" onclick="openPlaceSettingsPage()">🏆 NEXT: PLACE IT TO WIN IT!</button></section>
+<div id="premiumMembershipGate" role="dialog" aria-modal="true" aria-labelledby="premiumGateTitle">
+ <div class="premium-gate-card">
+  <h2 id="premiumGateTitle">Teacher Khen’s Learning Hub</h2>
+  <p>Log in with your active Premium account to unlock Preposition Adventure.</p>
+  <form id="premiumGateLoginForm">
+   <input id="premiumGateEmail" type="email" placeholder="Email address" required autocomplete="username" aria-label="Email address">
+   <input id="premiumGatePassword" type="password" placeholder="Password" required autocomplete="current-password" aria-label="Password">
+   <button id="premiumGateLoginButton" type="submit">LOG IN TO PREMIUM</button>
+  </form>
+  <div id="premiumGateMessage" role="status" aria-live="polite">Connecting to the Learning Hub…</div>
+  <button id="premiumGateRetry" class="secondary" type="button">CHECK MEMBERSHIP AGAIN</button>
+ </div>
+</div>
+
+<section id="titlePage" class="page active"><img id="titleArt" alt="Preposition Adventure title screen"><button id="startOverlay" aria-label="Start Learning" title="Start Learning"></button><button class="premium-logout-title" type="button" onclick="logoutPremiumUser()">LOG OUT</button></section>
+<section id="boardPage" class="page"><img class="classroom-bg" id="boardBg" alt=""/><div class="board-shell"><div class="topbar"><div class="heading">PREPOSITIONS</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="nav-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="nav-btn" onclick="goObjects()">NEXT: OBJECTS →</button><button class="nav-btn premium-logout-nav" type="button" onclick="logoutPremiumUser()">LOG OUT</button></div></div><div class="cards-grid" id="cardsGrid"></div><div class="board-object-strip"><div class="strip-title">MEET THE CLASSROOM OBJECTS</div><div class="object-row" id="boardObjects"></div></div></div></section>
+<section id="lessonPage" class="page"><div class="lesson-head"><div class="lesson-title" id="lessonTitle">IN</div><div class="nav"><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button><button class="nav-btn premium-logout-nav" type="button" onclick="logoutPremiumUser()">LOG OUT</button></div></div><div class="lesson-picture-wrap"><img id="lessonImage" class="lesson-picture" alt="Preposition example"></div><div id="lessonObjectTray" class="lesson-object-tray" aria-label="Classroom objects"></div><button class="lesson-next-btn lesson-prev-side" id="prevLessonBtn" type="button" onclick="previousLesson()" aria-label="Previous preposition">←</button><button class="lesson-next-btn lesson-next-side" id="nextLessonBtn" type="button" onclick="nextLesson()" aria-label="Next preposition">➜</button><div id="lessonSentence" class="lesson-sentence" hidden></div></section>
+<section id="objectPage" class="page"><img class="classroom-bg" id="objectBg" alt=""/><div class="object-shell"><div class="object-head"><div class="object-heading">MEET THE CLASSROOM OBJECTS</div><div class="nav"><button class="nav-btn" onclick="backToBoard()">← BACK</button><button class="nav-btn" onclick="goTitle()">⌂ HOME</button><button class="nav-btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button><button class="nav-btn premium-logout-nav" type="button" onclick="logoutPremiumUser()">LOG OUT</button></div></div><div class="object-intro">Look at each object. Select one to add it to the classroom playground.</div><div class="object-gallery" id="objectGallery"></div><div class="playground-label">OBJECT PLAYGROUND — drag, select, and resize</div><div class="playground" id="playground"><canvas id="drawCanvas"></canvas></div><div class="object-toolbar"><button class="tool-btn" id="penBtn" onclick="setPen(true)">✎ PEN</button><input class="tool-color" id="penColor" type="color" value="#e53935" aria-label="Pen color"><label style="color:#123b7d;font-weight:700">Size <input class="tool-range" id="penSize" type="range" min="2" max="20" value="5"></label><button class="tool-btn" onclick="setPen(false)">MOVE OBJECTS</button><button class="tool-btn" onclick="eraseDrawing()">ERASER</button><button class="tool-btn" onclick="clearPlayground()">CLEAR</button></div></div><button id="placeLaunchBtn" type="button" onclick="openPlaceSettingsPage()">🏆 NEXT: PLACE IT TO WIN IT!</button></section>
 
 <!-- Additional final slide: premium Place It to Win It challenge. Existing game pages above are retained. -->
 
@@ -251,7 +285,7 @@
   <button type="button" onclick="showPage('objectPage')">✕ BACK</button>
  </div>
  <button class="place-title-start" type="button" onclick="startPlaceItGame()" aria-label="Start Place It to Win It" title="Start game"></button>
-</section>
+<button class="premium-logout-title" type="button" onclick="logoutPremiumUser()">LOG OUT</button></section>
 <input id="placeImportFile" type="file" accept=".json,application/json" hidden onchange="importPlaceSettings(event)">
 
 
@@ -292,7 +326,7 @@ The cat is behind the tree.</textarea><p class="place-note">Edit, add, or remove
  </div>
 </section>
 
-<section id="placeGamePage" class="page"><div class="place-game-top"><div class="place-game-brand">🏆 PLACE IT TO WIN IT!</div><div class="place-mode-switch" role="group" aria-label="Game screen mode"><button type="button" id="placeModeOne" class="place-mode-btn" onclick="setPlaceMode('one')">ONE SCREEN</button><button type="button" id="placeModeTwo" class="place-mode-btn active" onclick="setPlaceMode('two')">TWO SCREENS</button></div><div class="place-game-actions"><button class="place-action-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="place-action-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="place-action-btn" onclick="togglePlaceMusic()">♫ MUSIC</button><button class="place-action-btn gold" onclick="exitPlaceItGame()">✕ EXIT GAME</button></div></div><div id="placeTeamGrid" class="place-team-grid"></div></section>
+<section id="placeGamePage" class="page"><div class="place-game-top"><div class="place-game-brand">🏆 PLACE IT TO WIN IT!</div><div class="place-mode-switch" role="group" aria-label="Game screen mode"><button type="button" id="placeModeOne" class="place-mode-btn" onclick="setPlaceMode('one')">ONE SCREEN</button><button type="button" id="placeModeTwo" class="place-mode-btn active" onclick="setPlaceMode('two')">TWO SCREENS</button></div><div class="place-game-actions"><button class="place-action-btn" onclick="openPlaceSettingsPage()">⚙ SETTINGS</button><button class="place-action-btn" onclick="toggleFullscreen()">FULL SCREEN</button><button class="place-action-btn" onclick="togglePlaceMusic()">♫ MUSIC</button><button class="place-action-btn gold" onclick="exitPlaceItGame()">✕ EXIT GAME</button><button class="place-action-btn premium-logout-action" id="premiumLogoutButton" type="button" onclick="logoutPremiumUser()">LOG OUT</button></div></div><div id="placeTeamGrid" class="place-team-grid"></div></section>
 <div id="placeFinalScores"><div class="place-final-card"><h2>🏆 CHALLENGE COMPLETE!</h2><div id="placeFinalResults" class="place-final-results"></div><div id="placeFinalWinner" class="place-final-winner"></div><button class="place-action-btn" onclick="playPlaceAgain()">↻ PLAY AGAIN</button> <button class="place-action-btn gold" onclick="exitPlaceItGame()">BACK TO GAME</button></div></div>
 <audio id="placeGameMusic" src="music.mp3" loop preload="none"></audio>
 
@@ -1030,4 +1064,148 @@ loadPlaceSettingsFromStorage();
 renderSharedObjectCatalogs();
 renderPlaceObjectManager();
 loadPlaceObjectRecords();
-</script></body></html>
+</script><script>
+/* PREMIUM MEMBERSHIP GATE — reused from the Colors Lesson Presentation game.
+   Uses the Learning Hub's existing Supabase Auth and membership table.
+   Never put a Supabase service-role key in browser code. */
+const SUPABASE_URL = "https://onigbrcsfcbuporhylxv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MMXsHQKzKYn0mAA3MQOlWA_pEdCS-r3";
+let supabaseClient = null;
+let signedInUser = null;
+let premiumOK = false;
+let membershipGateBusy = false;
+const premiumGate = document.getElementById('premiumMembershipGate');
+const premiumGateMessage = document.getElementById('premiumGateMessage');
+const premiumGateForm = document.getElementById('premiumGateLoginForm');
+const premiumGateLoginButton = document.getElementById('premiumGateLoginButton');
+
+function showPremiumGate(message = '') {
+  premiumOK = false;
+  document.body.classList.remove('premium-authorized');
+  premiumGate.style.display = 'flex';
+  premiumGateMessage.textContent = message;
+}
+function hidePremiumGate() {
+  premiumGate.style.display = 'none';
+  document.body.classList.add('premium-authorized');
+}
+async function logoutPremiumUser() {
+  const button = document.getElementById('premiumLogoutButton');
+  if (button) { button.disabled = true; button.textContent = 'LOGGING OUT…'; }
+  premiumOK = false;
+  signedInUser = null;
+  try {
+    if (supabaseClient) {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+    }
+    showPremiumGate('You have been logged out. Log in with an active Premium account.');
+  } catch (err) {
+    showPremiumGate('Logout could not be completed: ' + (err?.message || 'Please try again.'));
+  } finally {
+    if (button) { button.disabled = false; button.textContent = 'LOG OUT'; }
+  }
+}
+async function verifyPremiumMembership(session) {
+  if (!session || !session.user) {
+    signedInUser = null;
+    premiumOK = false;
+    showPremiumGate('Please log in with your Teacher Khen account to continue.');
+    return false;
+  }
+  if (membershipGateBusy) return false;
+  membershipGateBusy = true;
+  showPremiumGate('Checking your Premium membership…');
+  signedInUser = session.user;
+  try {
+    // Same qualification rules as Colors: active monthly/yearly/premium.
+    // A null expiry is accepted for lifetime or manually granted memberships.
+    const now = new Date().toISOString();
+    const { data, error } = await supabaseClient
+      .from('learning_hub_memberships')
+      .select('user_id,status,plan,expires_at')
+      .eq('user_id', session.user.id)
+      .eq('status', 'active')
+      .in('plan', ['monthly', 'yearly', 'premium'])
+      .or(`expires_at.is.null,expires_at.gt.${now}`)
+      .limit(1);
+    if (error) throw error;
+    premiumOK = Array.isArray(data) && data.length > 0;
+    if (premiumOK) {
+      hidePremiumGate();
+      return true;
+    }
+    showPremiumGate('You are logged in, but this account has no active Premium membership. Please subscribe or renew to play.');
+    return false;
+  } catch (err) {
+    console.error('Premium membership verification failed:', err);
+    premiumOK = false;
+    showPremiumGate('We could not verify your Premium membership. Please try again. ' + (err?.message || ''));
+    return false;
+  } finally {
+    membershipGateBusy = false;
+  }
+}
+
+premiumGateForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) {
+    showPremiumGate('The Premium login service is not available. Please refresh the page.');
+    return;
+  }
+  premiumGateLoginButton.disabled = true;
+  premiumGateLoginButton.textContent = 'CHECKING ACCOUNT…';
+  premiumGateMessage.textContent = 'Signing in and checking your Premium membership…';
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById('premiumGateEmail').value.trim(),
+      password: document.getElementById('premiumGatePassword').value
+    });
+    if (error) {
+      showPremiumGate('Login failed: ' + error.message);
+      return;
+    }
+    await verifyPremiumMembership(data.session);
+  } catch (err) {
+    showPremiumGate('Unable to log in right now. ' + (err?.message || 'Please try again.'));
+  } finally {
+    premiumGateLoginButton.disabled = false;
+    premiumGateLoginButton.textContent = 'LOG IN TO PREMIUM';
+  }
+});
+
+document.getElementById('premiumGateRetry').addEventListener('click', async () => {
+  if (!supabaseClient) {
+    showPremiumGate('The Premium login service is not available. Please refresh the page.');
+    return;
+  }
+  premiumGateMessage.textContent = 'Checking your account…';
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    showPremiumGate('Unable to restore your login session. Please log in again.');
+    return;
+  }
+  await verifyPremiumMembership(data.session);
+});
+
+(async function initPremiumMembershipGate() {
+  if (!window.supabase || !SUPABASE_URL.startsWith('https://') || !SUPABASE_PUBLISHABLE_KEY) {
+    showPremiumGate('The Supabase Premium connector could not be loaded. Please check your connection and refresh.');
+    return;
+  }
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    await verifyPremiumMembership(data.session);
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      // Defer the membership query until Supabase releases its auth callback lock.
+      Promise.resolve().then(() => verifyPremiumMembership(session));
+    });
+  } catch (err) {
+    console.error('Premium login initialization failed:', err);
+    showPremiumGate('Could not connect to the Premium login service. Please refresh and try again.');
+  }
+})();
+</script>
+</body></html>
