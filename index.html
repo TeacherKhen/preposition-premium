@@ -495,7 +495,7 @@ function loadCommunityPrepositionLesson(lesson) {
 
   if (
     !lesson ||
-    lesson.game !== 'preposition-adventure' ||
+    lesson.game !== 'preposition-adventure-premium' ||
     lesson.version !== 1 ||
     !Array.isArray(lesson.cards) ||
     lesson.cards.length < 1 ||
@@ -711,6 +711,7 @@ async function savePlaceSettings(){
  const data=getPlaceSettings();
  try{validatePlaceSettings(data)}catch(e){alert(e.message);return}
  persistPlaceSettings();
+ applyPlaceQuestionOrderSetting();
  try{await savePlaceObjectRecords();}catch(e){placeToast('Sentences saved, but object storage could not be updated.');}
  placeToast('Settings saved!');
  showPage(placeSettingsReturn);
@@ -724,11 +725,11 @@ function exportPlaceSettings(){
  placeToast('Settings exported as a JSON file.');
 }
 function exportCommunityPrepositionLesson(){
- const data={game:'preposition-adventure',version:1,cards:cards.map(card=>({name:card.name,sentence:sentenceMap[card.name]||''})),placeIt:{questions:getPlaceSettings().questions,objects:placeObjectRecords.map(o=>({name:o.name,src:o.src}))}};
+ const data={game:'preposition-adventure-premium',version:1,cards:cards.map(card=>({name:card.name,sentence:sentenceMap[card.name]||''})),placeIt:{questions:getPlaceSettings().questions,objects:placeObjectRecords.map(o=>({name:o.name,src:o.src}))}};
  const json=JSON.stringify(data);
  const blob=new Blob([json],{type:'application/json'});
  if(blob.size>9.5*1024*1024){alert('This Community lesson is larger than the current 10 MB upload limit. Reduce or resize some object images, then export again.');return;}
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='preposition-adventure-community-lesson.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='preposition-adventure-premium-community-lesson.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  placeToast('Community lesson JSON exported. Upload it in Teacher Khen Community and choose Premium access.');
 }
 
@@ -760,6 +761,35 @@ function setPlaceMode(mode){
 function updatePlaceModeButtons(){
  $('placeModeOne')?.classList.toggle('active',placeGameMode==='one');
  $('placeModeTwo')?.classList.toggle('active',placeGameMode==='two');
+}
+function applyPlaceQuestionOrderSetting(){
+ const raw=$('placeQuestionInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!raw.length||placeTeamsState.length!==2)return;
+ const sameOrder=$('placeSameQuestions')?.checked!==false;
+ let nextOrders;
+ if(sameOrder){
+  const shared=raw.slice();
+  nextOrders=[shared.slice(),shared.slice()];
+ }else{
+  const firstOrder=placeShuffle(raw);
+  let secondOrder=placeShuffle(raw);
+  if(raw.length>1){
+   let attempts=0;
+   while(secondOrder.every((q,i)=>q===firstOrder[i])&&attempts<12){secondOrder=placeShuffle(raw);attempts++;}
+   if(secondOrder.every((q,i)=>q===firstOrder[i]))secondOrder=secondOrder.slice(1).concat(secondOrder[0]);
+  }
+  nextOrders=[firstOrder,secondOrder];
+ }
+ placeTeamsState.forEach((team,i)=>{
+  const current=team.questions[team.index];
+  const oldIndex=team.index;
+  team.questions=nextOrders[i];
+  const matchingIndex=current?team.questions.indexOf(current):-1;
+  team.index=matchingIndex>=0?matchingIndex:Math.min(oldIndex,team.questions.length-1);
+  team.done=false;
+  $('place-team-card-'+team.id)?.classList.remove('finished');
+  updatePlaceQuestion(team.id);
+ });
 }
 function startPlaceItGame(){
  const raw=$('placeQuestionInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -1061,6 +1091,13 @@ function launchPlaceTitle(){openPlaceTitle()}
 /* Launch the dedicated game title screen from the existing classroom playground. */
 $('placeLaunchBtn').onclick=openPlaceTitle;
 loadPlaceSettingsFromStorage();
+$('placeSameQuestions')?.addEventListener('change',()=>{
+ persistPlaceSettings();
+ applyPlaceQuestionOrderSetting();
+ placeToast($('placeSameQuestions').checked
+  ? 'Both teams now use the same question order.'
+  : 'Each team now has a separate randomized question order.');
+});
 renderSharedObjectCatalogs();
 renderPlaceObjectManager();
 loadPlaceObjectRecords();
